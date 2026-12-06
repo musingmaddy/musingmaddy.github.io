@@ -11,8 +11,8 @@ services:
 
 params:
   zenMode: false
-  lightTheme: "cupcake"
-  darkTheme: "dracula"
+  lightTheme: "fantasy"
+  darkTheme: "dark"
   advanced:
     customCSS:
       - "css/daisyui-themes.css"

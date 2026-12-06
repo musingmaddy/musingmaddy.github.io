@@ -125,7 +125,7 @@ Only these files override the theme:
 
 | File | Why it exists |
 | :--- | :--- |
-| `layouts/_default/baseof.html` | Forces dark mode on the first visit (custom `localStorage` init), and pins ionicons `7.4.0` while the current theme ships `8.1.0` — check icon availability when syncing. It also carries upstream's `dir="{{ . }}"` (RTL) attribute on `<html>`; keep that line when re-syncing. |
+| `layouts/_default/baseof.html` | Forces light mode on the first visit (custom `localStorage` init), and pins ionicons `7.4.0` while the current theme ships `8.1.0` — check icon availability when syncing. It also carries upstream's `dir="{{ . }}"` (RTL) attribute on `<html>`; keep that line when re-syncing. |
 | `layouts/partials/share.html` | Adds LinkedIn, Reddit, Telegram, Pinterest, Mastodon, and Email. It builds query strings by hand; encode titles/URLs (or use theme's `querify` approach) when editing. Labels go through `T "shareOn"` for `title` and `aria-label`. |
 
 Keep Dream's legacy layout paths: `layouts/partials/`, `layouts/_default/`, `layouts/_default/_markup/`. The theme still uses these paths (its templates call `fileExists "layouts/partials/..."`), so do not migrate overrides to the newer `layouts/_partials/` naming.
