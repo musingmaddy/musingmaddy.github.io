@@ -4,39 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "710f1f18209e685a",
+        "id": "e6c74e02324c1a77",
         "type": "tabs",
         "children": [
           {
-            "id": "135056435a3fe2cd",
+            "id": "3422a1c28d081539",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "AGENTS.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "AGENTS"
-            }
-          },
-          {
-            "id": "9a5a914014840d92",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "AGENTS.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "AGENTS"
+              "title": "New tab"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -197,7 +178,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 295.5
+    "width": 259.43408203125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -207,8 +188,9 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "da1fdabd4282f199",
+  "active": "3422a1c28d081539",
   "lastOpenFiles": [
+    "AGENTS.md",
     "public/tags/productivity/index.xml",
     "public/tags/discipline/index.xml",
     "public/tags/art-light-hearted/page/1/index.html",
@@ -221,7 +203,6 @@
     "public/posts/tags-and-categories/cover_hu_a76c1e41f5f7bdb2.webp",
     "public/tags/productivity/page/1/index.html",
     "public/tags/productivity/page/1",
-    "public/tags/productivity/index.html",
     "public/posts/daily-schedule/cover_hu_917697888b655bd0.webp",
     "public/posts/tags-and-categories/cover.webp",
     "public/posts/daily-schedule/cover.webp",
@@ -238,7 +219,6 @@
     "content/about/projects.md",
     "content/about/index.md",
     "content/posts/261206-i-gave-an-ai-agent-enlightenment-it-deleted-my-config-file/index.md",
-    "AGENTS.md",
     "content/posts/260826-artist-block-a-loss-of-creative-momentum/index.md",
     "content/posts/260215-project-mayaverse-arpg-game/index.md",
     "content/posts/about_me/index.md",
