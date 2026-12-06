@@ -7,7 +7,7 @@ Keep the pinned versions and the override list below current whenever they chang
 
 ## Rules
 
-1. **Themes are READ-ONLY.** `themes/dream/` is a Git submodule pinned at `5fbe603` (`v3.19.1` + 1 commit). Never create, edit, or delete files there, and never run `pnpm` inside it. To customize, copy the file to the **same relative path** under `layouts/` and edit the copy.
+1. **Themes are READ-ONLY.** `themes/dream/` is a Git submodule pinned at `71ed611` (`v3.20.0`). Never create, edit, or delete files there, and never run `pnpm` inside it. To customize, copy the file to the **same relative path** under `layouts/` and edit the copy.
 2. **Never commit `public/` or `resources/`.** Both are gitignored build artifacts. `public/` may exist locally; leave it alone.
 3. **Read before writing.** Read `hugo.yaml` before changing config. Read `themes/dream/hugo.example.toml` and the [theme docs](#theme-documentation) before adding a param. Never invent a param or a front matter key. Read an existing post in `content/posts/` before creating content.
 4. **Create content with `hugo new`** — it applies Dream's YAML archetype. Then replace the archetype placeholders (`Author Name`, `cover: /img/cover.jpg`, `category1`, `tag1`) and remove `draft: true` only when the post is ready.
@@ -21,7 +21,7 @@ Keep the pinned versions and the override list below current whenever they chang
 | Site | https://musingmaddy.github.io/ |
 | Generator | Hugo Extended (local `0.171.0`; CI pins `0.163.3`) |
 | Theme | Dream v3 (Tailwind + daisyUI; no Sass/SCSS) |
-| Theme pin | `themes/dream` @ `5fbe603` (`v3.19.1` + 1 commit) — upstream `g1eny0ung/hugo-theme-dream` |
+| Theme pin | `themes/dream` @ `71ed611` (`v3.20.0`) — upstream `g1eny0ung/hugo-theme-dream` |
 | Config | `hugo.yaml` (the only config file) |
 | Deploy | `.github/workflows/hugo.yml`, on push to `main` |
 | Custom CSS | `static/css/custom.css`, `static/css/daisyui-themes.css` via `params.advanced.customCSS` |
@@ -33,7 +33,7 @@ Keep the pinned versions and the override list below current whenever they chang
 
 Docs: https://hugo-theme-dream.g1en.site/
 
-The docs track the theme's `master`, while this site pins `5fbe603` — when docs and `themes/dream/` disagree, the submodule wins.
+The docs track the theme's `master`, while this site pins `71ed611` — when docs and `themes/dream/` disagree, the submodule wins.
 
 | Topic | Page |
 | :--- | :--- |
@@ -55,7 +55,7 @@ The docs track the theme's `master`, while this site pins `5fbe603` — when doc
 - **Home** (`themes/dream/layouts/index.html`): a paginated masonry grid of **posts only** — it paginates `where site.RegularPages "Type" "posts"`. Other content sections never appear as cards. Column widths are hardcoded in that template; there are no masonry params. `params.zenMode` switches to the single-column list.
 - **Single post** (`themes/dream/layouts/_default/single.html`): TOC is controlled site-wide by `params.showTableOfContents`; math is enabled per page with `math: true`.
 - **About**: `content/about/index.md` is `headless: true`, so there is no `/about/` page — the nav "About" item and the avatar flip the home page. `content/about/*.md` are page resources rendered as flip sections in ascending `date` order. A socials card appears only if `data/socials.toml` exists.
-- **Archives**: `/posts/` renders the timeline (`themes/dream/layouts/section/posts.html`), grouped by year by default. A `content/posts/_index.md` can set `title`, body description, and `groupLayout` (currently absent, so defaults apply).
+- **Archives**: `/posts/` renders the timeline (`themes/dream/layouts/section/posts.html`), grouped by year by default. The heading and browser tab use `.Params.title | default (T "archives")`, so with no index file the page reads "Archives" (matching the nav label). A `content/posts/_index.md` can override that plus a body description and `groupLayout`.
 - **Search**: `/search/` is built from `content/search/_index.md` (keep it; the page is `noindex`).
 - **Taxonomies**: `tags` and `categories` come from Hugo defaults; each nav item renders only when that taxonomy has terms.
 - **New top-level section** (e.g. `projects/`): not automatic. Add a `params.navItems` entry and, only if it should show cards, override `layouts/index.html`. Do not assume a folder in `content/` becomes a masonry card.
@@ -125,8 +125,8 @@ Only these files override the theme:
 
 | File | Why it exists |
 | :--- | :--- |
-| `layouts/_default/baseof.html` | Forces dark mode on the first visit (custom `localStorage` init), and pins ionicons `7.4.0` while the current theme ships `8.1.0` — check icon availability when syncing. |
-| `layouts/partials/share.html` | Adds LinkedIn, Reddit, Telegram, Pinterest, Mastodon, and Email. It builds query strings by hand; encode titles/URLs (or use theme's `querify` approach) when editing. |
+| `layouts/_default/baseof.html` | Forces dark mode on the first visit (custom `localStorage` init), and pins ionicons `7.4.0` while the current theme ships `8.1.0` — check icon availability when syncing. It also carries upstream's `dir="{{ . }}"` (RTL) attribute on `<html>`; keep that line when re-syncing. |
+| `layouts/partials/share.html` | Adds LinkedIn, Reddit, Telegram, Pinterest, Mastodon, and Email. It builds query strings by hand; encode titles/URLs (or use theme's `querify` approach) when editing. Labels go through `T "shareOn"` for `title` and `aria-label`. |
 
 Keep Dream's legacy layout paths: `layouts/partials/`, `layouts/_default/`, `layouts/_default/_markup/`. The theme still uses these paths (its templates call `fileExists "layouts/partials/..."`), so do not migrate overrides to the newer `layouts/_partials/` naming.
 
@@ -164,6 +164,8 @@ Only with user approval:
 4. Run `hugo --gc --minify`, then check nav icons, first-visit dark mode, the share menu, image processing, and the About flip.
 5. Commit the submodule pointer and this file together.
 
+`v3.20.0` formats post and card dates with Hugo's `:date_full` token ("Sunday, December 6, 2026"), a localized layout available since Hugo `0.87` — both local `0.171.0` and CI `0.163.3` satisfy it, but a pre-0.87 Hugo would render the raw token.
+
 ## Deployment
 
 - `.github/workflows/hugo.yml` builds with Hugo Extended `0.163.3` (installed from the official `.deb`), checks out submodules recursively, and deploys via GitHub Pages actions on push to `main`.
@@ -173,7 +175,7 @@ Only with user approval:
 ## Before completing
 
 1. **Build:** `hugo --gc --minify` (or `hugo --renderToMemory`) succeeds with no warnings or errors.
-2. **Theme untouched:** `git submodule status` shows `5fbe603` with no `+`, and `git -C themes/dream status --porcelain` is empty.
+2. **Theme untouched:** `git submodule status` shows `71ed611` with no `+`, and `git -C themes/dream status --porcelain` is empty.
 3. **No artifacts staged:** `git status --short` shows no `public/` or `resources/` entries.
 4. **Overrides reviewed:** if you touched `layouts/`, diff against the theme and confirm only intended lines differ.
 5. **Visual check:** only when presentation changed — run `hugo server -D` in the background, confirm covers/flip/TOC, then stop it; a dev server left running is not a verification result.
@@ -191,6 +193,6 @@ Only with user approval:
 ## Known gaps
 
 - `data/socials.toml` does not exist, so no social icons render.
-- `content/posts/_index.md` does not exist, so the archive header uses defaults.
+- `content/posts/_index.md` does not exist, so `/posts/` is headed "Archives" (the `T "archives"` fallback) and grouped by year.
 - There are no `content/projects/` or `content/archives/` sections; older docs referencing them are aspirational.
 - Some legacy post folders contain spaces and URL-encoded cover paths; leave them working rather than renaming.
