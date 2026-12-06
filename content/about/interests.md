@@ -1,12 +1,12 @@
 ---
-title: 
+title:
 date: 2024-09-27T12:10:48+05:30
 lastmod: 2024-09-27T12:10:48+05:30
 author: Musing Maddy
-avatar: /img/laynalingam.webp
-cover: laynalingam.webp
-categories: 
-tags: 
+avatar: /img/musingmaddy.webp
+cover:
+categories:
+tags:
 nolastmod: true
 draft: false
 ---

@@ -1,18 +1,18 @@
 ---
-title: 
+title:
 date: 2024-09-27T12:00:48+05:30
 lastmod: 2024-09-27T12:00:48+05:30
 author: Musing Maddy
 avatar: /img/musingmaddy.webp
-cover: about_me.webp
-categories: 
-tags: 
+cover:
+categories:
+tags:
 nolastmod: true
 draft: false
 ---
 # About Me
 
-Hi, I’m **Maddy Meraki** aka ***Musing Maddy***.
+Hi, I’m **Maddy Meraki**.
 
 I build at the intersection of art, technology, and imagination.
 

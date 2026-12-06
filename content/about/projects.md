@@ -1,12 +1,12 @@
 ---
-title: 
+title:
 date: 2024-09-27T12:05:48+05:30
 lastmod: 2024-09-27T12:05:48+05:30
 author: Musing Maddy
 avatar: /img/musingmaddy.webp
-cover: musingmaddy.webp
-categories: 
-tags: 
+cover:
+categories:
+tags:
 nolastmod: true
 draft: false
 ---
@@ -16,7 +16,7 @@ draft: false
 
 *Project Mayaverse* is a long-form fiction project currently in development.
 
-The first installment, **_The Legend of Jeev Atman_**, begins a trilogy that blends adventure with philosophical inquiry. The narrative examines identity, agency, metaphysics, and psychological transformation through character-driven storytelling.
+The first installment, **_The Jeev Atman_**, begins a trilogy that blends adventure with philosophical inquiry. The narrative examines identity, agency, metaphysics, and psychological transformation through character-driven storytelling.
 
 This is an ongoing writing project, developed iteratively.
 

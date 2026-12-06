@@ -3,8 +3,8 @@ title:
 date: 2024-09-27T12:21:48+05:30
 lastmod: 2024-09-27T12:21:48+05:30
 author: Musing Maddy
-avatar: /img/laynalingam.webp
-cover: laynalingam.webp
+avatar: /img/musingmaddy.webp
+cover:
 categories:
 tags:
 nolastmod: true
@@ -15,6 +15,8 @@ draft: false
 ![CC BY-NC-SA License](https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png)
 
 All images, artworks, stories, and written pieces on this website are original creations, made to inspire curiosity, reflection, and imagination.
+
+Some are AI generations, to assist the original article.
 
 They are shared under the Creative Commons CC BY-NC-SA License (Attribution–NonCommercial–ShareAlike).
 
