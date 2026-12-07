@@ -200,6 +200,11 @@ footer {
   color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
 }
 
+/* Prevent the hidden About (.back) face from extending document scrollHeight past the footer. */
+.flip-container:not(.flip-it) .back {
+  overflow: hidden;
+}
+
 @media (max-width: 640px) {
   nav section:first-child .text-base-content\/60 {
     display: none;
